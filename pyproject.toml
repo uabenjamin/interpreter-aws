@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interpreter"
+version = "0.1.0"
+description = "Local macOS CLI English-to-Mandarin interpreter MVP"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "amazon-transcribe>=0.6.4,<0.7",
+  "boto3>=1.40.0,<2",
+  "numpy>=2.0.0,<3",
+  "soundcard>=0.4.5,<0.5",
+  "soundfile>=0.13.1,<0.14",
+]
+
+[project.scripts]
+interpreter = "interpreter.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
